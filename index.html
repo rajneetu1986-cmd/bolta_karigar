@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bolta Karigar</title>
+<meta name="description" content="A UP artisan speaks. Her words become an English listing, a fair price and a signed QR tag.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="#" id="home">बोलता कारीगर <span>Bolta Karigar</span></a>
+  <nav id="steps" aria-label="Steps"><b data-s="1">बोलो</b><b data-s="2">बनाओ</b><b data-s="3">बेचो</b></nav>
+</header>
+
+<main id="make">
+  <section id="s1">
+    <div class="hero">
+      <h1>अपनी चीज़ के बारे में बोलिए</h1>
+      <p>Speak about your product. No typing, no English.</p>
+      <button id="mic" aria-label="Start speaking"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a4 4 0 0 0 4-4V6a4 4 0 0 0-8 0v5a4 4 0 0 0 4 4Zm7-4a7 7 0 0 1-6 6.9V21h-2v-3.1A7 7 0 0 1 5 11h2a5 5 0 0 0 10 0Z"/></svg></button>
+      <p id="micmsg" role="status">बटन दबाइए और बोलिए</p>
+    </div>
+    <div class="pad">
+      <div id="ask" hidden><p id="q"></p><div id="quick"></div></div>
+      <label for="said">आपने कहा <small>What was heard. You can correct it here.</small></label>
+      <textarea id="said" rows="4" placeholder="यह लाल बनारसी साड़ी है, हाथ से बुनी है, 15 दिन लगे..."></textarea>
+      <div id="heard" aria-live="polite"></div>
+      <button class="go" id="next1" disabled>आगे बढ़िए <small>Make my listing</small></button>
+      <p class="small">माइक नहीं है? एक नमूना चुनिए <span>No mic? Try a sample</span></p>
+      <div id="samples"></div>
+    </div>
+  </section>
+
+  <section id="s2" hidden>
+    <div class="pad two">
+      <div>
+        <div class="photo"><canvas id="photo" width="640" height="480"></canvas><span id="phototag">Sample picture, drawn by the app</span></div>
+        <label class="filebtn" for="file">फोटो लगाइए <small>Add a real photo</small></label><input type="file" id="file" accept="image/*">
+      </div>
+      <div>
+        <h2 id="title"></h2>
+        <p id="desc"></p>
+        <p class="proof" id="proof">Tap any underlined word to see what the artisan said.</p>
+        <p id="missing"></p>
+        <button class="line" id="read">हिंदी में सुनिए <small>Hear it in Hindi</small></button>
+      </div>
+    </div>
+    <div class="pad price" id="pricebox"></div>
+    <div class="pad">
+      <h3>कारीगर की जानकारी <small>Artisan details, shown on the tag</small></h3>
+      <div class="grid">
+        <label>नाम <small>Name</small><input id="name" autocomplete="name"></label>
+        <label>गाँव या शहर <small>Village or city</small><input id="village"></label>
+        <label>WhatsApp नंबर <small>Optional, for orders</small><input id="phone" inputmode="numeric" placeholder="91XXXXXXXXXX"></label>
+        <label>UPI ID <small>Optional, for payment</small><input id="upi" autocapitalize="off" autocorrect="off"></label>
+      </div>
+      <p class="small">Anyone who scans the tag can read these details.</p>
+      <button class="go" id="next2">QR टैग बनाइए <small>Make the signed tag</small></button>
+      <button class="line" id="back1">वापस <small>Back</small></button>
+    </div>
+  </section>
+
+  <section id="s3" hidden>
+    <div class="pad two">
+      <div class="tag" id="tagcard"><canvas id="qr" aria-label="QR origin tag"></canvas><strong id="tagtitle"></strong><span id="tagwho"></span><span id="tagid"></span></div>
+      <div>
+        <h2>टैग तैयार है</h2>
+        <p>Sew or tie this tag to the piece. Any phone camera can open it.</p>
+        <p class="claim">Hidden code, printed under a scratch layer:<b id="claim"></b><small>The first buyer uses it once. A photocopied QR does not carry it.</small></p>
+        <button class="go" id="open">ग्राहक की तरह देखिए <small>See what the buyer sees</small></button>
+        <a class="line" id="wa" target="_blank" rel="noopener">WhatsApp पर भेजिए <small>Share on WhatsApp</small></a>
+        <button class="line" id="save">टैग डाउनलोड <small>Download the tag</small></button>
+        <button class="line" id="again">नई चीज़ <small>Add another piece</small></button>
+      </div>
+    </div>
+  </section>
+  <section class="pad" id="shop" hidden><h3>मेरी दुकान <small>My shop, saved on this phone</small></h3><div id="shoplist"></div></section>
+</main>
+
+<main id="verify" hidden>
+  <div id="verdict" role="status"></div>
+  <div class="pad" id="cert"></div>
+</main>
+<footer>Prototype for Hack Uttar Pradesh 2026. Tags are signed with a public demo key and are not legal certificates.</footer>
+<script src="engine.js"></script><script src="qr.js"></script><script src="tag.js"></script><script src="app.js"></script>
+</body>
+</html>
